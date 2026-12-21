@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────
+   "Storybook Sky" visual identity — child anxiety page
+   Soft morning sky, buttery sunshine, gentle meadow green.
+   Distinct from the adult anxiety page and the coral/teal ADHD page.
+   ─────────────────────────────────────────────── */
+@theme {
+  --color-night: #2b4a66;      /* deep calm blue — headings & body text   */
+  --color-dusk: #4c6b88;       /* softer blue — secondary text            */
+  --color-sky: #bfdcf0;        /* light sky blue — accents                */
+  --color-skywash: #eaf4fb;    /* palest sky — section backgrounds        */
+  --color-sun: #f6c453;        /* buttery sunshine — primary CTA          */
+  --color-sunsoft: #fbe3a8;    /* pale sun — highlights                   */
+  --color-cloud: #fffaf0;      /* warm cream — alt section background     */
+  --color-meadow: #7fa98c;     /* soft green — supporting accent          */
+  --color-meadowwash: #e9f2ec; /* palest green                            */
+  --color-blush: #f4ddd3;      /* gentle warm neutral for photo frames    */
+
+  --font-display: "Baloo 2", "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-night);
+  background-color: var(--color-cloud);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+/* soft floating animation for decorative clouds */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-10px); }
+}
+.animate-floaty { animation: floaty 7s ease-in-out infinite; }
+.animate-floaty-slow { animation: floaty 11s ease-in-out infinite; }
+
+/* comic-style thought cloud: puffy humps on top, one soft shadow around the whole shape */
+.thought-cloud {
+  border-radius: 3rem;
+  filter: drop-shadow(0 8px 16px rgba(43, 74, 102, 0.14));
+}
+.thought-cloud::before,
+.thought-cloud::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 9999px;
+  z-index: -1;
+}
+.thought-cloud::before {
+  width: 42%;
+  aspect-ratio: 1;
+  top: -17%;
+  left: 12%;
+}
+.thought-cloud::after {
+  width: 30%;
+  aspect-ratio: 1;
+  top: -11%;
+  right: 15%;
+}
+
+/* hand-feel wavy underline for key words */
+.wavy-underline {
+  text-decoration: underline wavy var(--color-sun);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
+}
