@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers config: serves the built Vite site as static assets.
+  // Build command: npm run build   ·   Deploy command: npx wrangler deploy
+  "name": "reclamation-center-child-anxiety-landing-page",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
